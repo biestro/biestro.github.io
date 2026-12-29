@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"> <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
 <meta name="google-site-verification" content="OA7xUcI_lajVaUMI6oPygbMosk8zq5AQHFRHE83N48Y" />
+<meta name="robots" content="noai, noimageai">
+<meta name="tdm-reservation" content="1">
 <script>
 const currentTheme = localStorage.getItem('theme');
 if (currentTheme === 'dark') {
@@ -39,8 +41,6 @@ window.MathJax = {
     
     <a href="/photos/">photos</a>
     
-    <a href="/zettelkasten/">notes</a>
-    
   </div>
   <div class="nav-right">
     <button id="theme-toggle" aria-label="Toggle Dark Mode">Theme</button>
@@ -53,14 +53,10 @@ window.MathJax = {
     <article style="position: relative; flex: 1; min-width: 0;">
         <header style="display: flex; align-items: center; position: relative; justify-content: space-between; width: 100%;">
             
-                <div style="position: absolute; left: calc(-1 * (60px + 1.2em)); top: 0; height: 100%; width: 60px; display: flex; align-items: center; justify-content: flex-start; z-index:2;">
-                    <img src="/images/dodecahedron.gif" alt="icon" style="width: 60px; height: auto; max-width: 100%; display: block; object-fit: contain;" />
-                </div>
-            
             <h1 class="post-title" style="margin:0; display:inline-block; vertical-align:middle;">Transverse Ising model</h1>
             <div class="post-meta" style="min-width:170px; display:flex; flex-direction:column; align-items:flex-end; text-align:right;">
                 <span>February 17, 2026</span>
-                <span style="font-size:0.95em; opacity:0.7; margin-top:0.1em;">176 words</span>
+                <span style="font-size:0.95em; opacity:0.7; margin-top:0.1em;">427 words</span>
             </div>
         </header>
         <hr>
@@ -84,23 +80,19 @@ Z &amp;= \mathrm{Tr}; e^{-\beta H}, \
 \left(e^{\beta H_z/M} e^{\beta H_x/M}\right)^M,
 \end{aligned}
 $$</p>
-<p>where $\beta = \Delta \tau M$ evolves in imaginary time.</p>
-<p>This is the result of Path-Integral QMC: the 1D quantum Ising model is mapped to a 2D classical Ising model.</p>
+<p>where $\beta = \Delta \tau M$ evolves in imaginary time. In QMC, the 1D <strong>quantum</strong> Ising model is mapped to a 2D <strong>classical</strong> Ising model that evolves in time. The action is written as</p>
 <p>$$
-S = -K_s \sum_{i,n} \sigma_{i,n} \sigma_{i+1,n} - K_t
+S = -K_s \sum_{i,n} \sigma_{i,n} \sigma_{i+1,n} - K_t.
 $$</p>
-<p>This allows for more statistically independent configurations (because of detailed balance?) to be generated in fewer steps, compared to single spin-flip methods.</p>
-<p>The magnetization $|m|$ can distinguish between a ferromagnetic (FM) and a paramagnetic phase.</p>
-<!-- ![Magnetization](./ising/ising_m.png) -->
-<!-- ![Chi](./ising/ising_chi.png) -->
-<p><em>Chi</em></p>
-<p>The Binder cumulant is defined as</p>
-<p>$$
-U_L = 1 - \frac{\langle m^4 \rangle}{3 \langle m^2 \rangle^2}
-$$</p>
-<!-- ![Binder parameter](./ising/ising_binder.png) -->
-<p><em>Binder parameter</em></p>
-<h1 id="transfer-matrix-method">Transfer Matrix Method</h1>
+<p>We use the Swendsen-Wang cluster algorithm to sample configurations. During each update, bonds are added between neighboring spins that are aligned, with a probability $p_{s,t} = 1 - e^{-2K_{s,t}}$ in both space and time directions. This process divides the lattice into clusters of connected spins. Each cluster, even if it contains just a single spin, is then flipped independently with a 50% chance. This method respects detailed balance with respect to the weight $e^{-S}$. Because entire regions of correlated spins are flipped at once, the problem of critical slowing down is greatly reduced. As a result, we can generate statistically independent configurations in fewer steps compared to single-spin flip techniques.</p>
+<p>The magnetization&rsquo;s absolute value, ⟨|m|⟩, helps us tell apart the ferromagnetic (FM) phase from the paramagnetic (PM) phase. We need the absolute value because, on a finite lattice, the average magnetization ⟨m⟩ is zero due to symmetry. To locate the phase transition more accurately, we look at the Binder cumulant,
+$$U_L = 1 - \frac{⟨m^4⟩}{3 ⟨m^2⟩^2},$$
+which approaches 2/3 in the FM phase and zero in the PM phase as the lattice size L becomes very large. When plotting curves for different L, they cross near the critical point, although finite-size effects can cause slight deviations.</p>
+<p>For a system size of $N=2^4$, we observe a behaviour close to what mean-field predicts (white lines).</p>
+<p><img src="qmc_2_4.svg" alt="Binder parameter"></p>
+<p>As we incrase size, we get a better agreement with analytics, in the sense that $m=0$ for most of the phase diagram, but we see some finite size effects are still present in the lower corner that give rise to artificial order.</p>
+<p><img src="qmc_2_8.svg" alt="Binder parameter"></p>
+<p>Despite this, QMC is surprisingly close to what the transfer matrix method would give (for a finite lattice). In fact, the transfer matrix method in the thermodynamic limit gives the correct results where $m=0$ for all $T&gt;0$ (no long range order).</p>
 
         </div>
     </article>
@@ -118,7 +110,6 @@ $$</p>
         <li><a href="#trotterization">Trotterization</a></li>
       </ul>
     </li>
-    <li><a href="#transfer-matrix-method">Transfer Matrix Method</a></li>
   </ul>
 </nav>
         </div>

@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"> <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
 <meta name="google-site-verification" content="OA7xUcI_lajVaUMI6oPygbMosk8zq5AQHFRHE83N48Y" />
+<meta name="robots" content="noai, noimageai">
+<meta name="tdm-reservation" content="1">
 <script>
 const currentTheme = localStorage.getItem('theme');
 if (currentTheme === 'dark') {
@@ -56,7 +58,7 @@ window.MathJax = {
             <h1 class="post-title" style="margin:0; display:inline-block; vertical-align:middle;">Wannierizing with VASP</h1>
             <div class="post-meta" style="min-width:170px; display:flex; flex-direction:column; align-items:flex-end; text-align:right;">
                 <span>June 22, 2026</span>
-                <span style="font-size:0.95em; opacity:0.7; margin-top:0.1em;">2570 words</span>
+                <span style="font-size:0.95em; opacity:0.7; margin-top:0.1em;">2533 words</span>
             </div>
         </header>
         <hr>
@@ -65,7 +67,7 @@ window.MathJax = {
             <p>Tutorial for Wannierizing Nb-Ti (mp-1216634). We will run VASP using <code>pymatgen</code>. For a theory overview of Wannier functions, see the [[wannier]] notes.</p>
 <p>Regardless, make sure the folder structure is the same as the one stated here.</p>
 
-          <link rel="stylesheet" href="/css/vendors/admonitions.css">
+            <link rel="stylesheet" href="/css/vendors/admonitions.53cd9f8afa9d9a8ac09093f668df057bc6d0f4bbd0886f39991a7b99934a7432.css" integrity="sha256-U82fivqdmorAkJP2aN8Fe8bQ9LvQiG85mRp7mZNKdDI=" crossorigin="anonymous">
     <div class="admonition tip admonition--headless">
       <div class="admonition-content">
         <p>You can find some slides in <a href="./slides.pdf">here</a> that explain what Wannier functions are, why they matter, and some of this tutorial (if further explanation needed)</p>
@@ -640,18 +642,7 @@ The <code>LOCPROJ</code> tag requires a multiline string, which current pymatgen
 </span></span><span style="display:flex;"><span>        dist_to_atom[closest_site<span style="color:#666">.</span>label]<span style="color:#666">.</span>append(dist[closest_site])
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    distances<span style="color:#666">.</span>append(dist_array)
-</span></span></code></pre></div><pre><code>Sanitized LOCPROJ: []
-Sanitized LOCPROJ: []
-
-
-/Users/ar/venvs/atomate2/lib/python3.12/site-packages/pymatgen/io/vasp/outputs.py:1353: UserWarning: No POTCAR file with matching TITEL fields was found in
-
-  if potcar := self.get_potcars(path):
-/Users/ar/venvs/atomate2/lib/python3.12/site-packages/pymatgen/io/vasp/outputs.py:1364: UserWarning: No POTCAR file with matching TITEL fields was found in
-
-  potcar = self.get_potcars(path)
-</code></pre>
-<h1 id="atomic-centered-wfs">Atomic centered WFs</h1>
+</span></span></code></pre></div><h1 id="atomic-centered-wfs">Atomic centered WFs</h1>
 <p>Even though <code>SCDM</code> has a great spread and can be very automatic compared to the <code>LOCPROJ</code> method, it fails in both symmetry and selective-localization. In other words, the orbitals generated will most definitely be far away from the atomic positions, and thus will not be very useful for tasks that require assigning wavefunctions to atoms (like estimating exchange interactions in <a href="https://tb2j.readthedocs.io/en/latest/">TB2J</a>).</p>
 <details class="markdown-toggle">
   <summary>Show code</summary>

@@ -4,6 +4,7 @@ date: '2026-06-22'
 # icon: "/images/type.gif"
 categories: 
     - Posts
+draft: true
 tags: 
     - Research
     - PhD
@@ -540,17 +541,6 @@ for folder in [SCDM_MLWF_PATH, LOCPROJ_MLWF_PATH]:
 
     distances.append(dist_array)
 ```
-
-    Sanitized LOCPROJ: []
-    Sanitized LOCPROJ: []
-
-
-    /Users/ar/venvs/atomate2/lib/python3.12/site-packages/pymatgen/io/vasp/outputs.py:1353: UserWarning: No POTCAR file with matching TITEL fields was found in
-    
-      if potcar := self.get_potcars(path):
-    /Users/ar/venvs/atomate2/lib/python3.12/site-packages/pymatgen/io/vasp/outputs.py:1364: UserWarning: No POTCAR file with matching TITEL fields was found in
-    
-      potcar = self.get_potcars(path)
 
 
 # Atomic centered WFs

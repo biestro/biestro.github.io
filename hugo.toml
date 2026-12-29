@@ -58,11 +58,6 @@ title = 'Alberto Ruiz Biestro'
     weight = 40
     [menu.main.params]
 
-  [[menu.main]]
-    name = "notes"
-    url = "/zettelkasten/"
-    weight = 50
-
 [params]
   # Path relative to the 'static' folder
   # profileImage = "/images/wos.gif"

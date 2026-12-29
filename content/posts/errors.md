@@ -2,6 +2,7 @@
 title: "Common errors in VASP2WANNIER interface"
 date: '2026-07-05'
 # icon: "/images/type.gif"
+draft: true
 categories: 
     - Posts
     - PhD

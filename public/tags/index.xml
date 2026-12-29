@@ -21,34 +21,6 @@
 				<description></description>
 			</item>
 			<item>
-				<title>PhD</title>
-				<link>http://localhost:1313/tags/phd/</link>
-				<pubDate>Mon, 22 Jun 2026 00:00:00 +0000</pubDate>
-				<guid>http://localhost:1313/tags/phd/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Research</title>
-				<link>http://localhost:1313/tags/research/</link>
-				<pubDate>Mon, 22 Jun 2026 00:00:00 +0000</pubDate>
-				<guid>http://localhost:1313/tags/research/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Tutorial</title>
-				<link>http://localhost:1313/tags/tutorial/</link>
-				<pubDate>Mon, 22 Jun 2026 00:00:00 +0000</pubDate>
-				<guid>http://localhost:1313/tags/tutorial/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Miscellaneous</title>
-				<link>http://localhost:1313/tags/miscellaneous/</link>
-				<pubDate>Thu, 11 Jun 2026 00:00:00 +0000</pubDate>
-				<guid>http://localhost:1313/tags/miscellaneous/</guid>
-				<description></description>
-			</item>
-			<item>
 				<title>Blog</title>
 				<link>http://localhost:1313/tags/blog/</link>
 				<pubDate>Sat, 08 Nov 2025 00:00:00 +0000</pubDate>

@@ -1,8 +1,8 @@
 ---
 title: "Transverse Ising model"
 date: 2026-02-17
-icon: "/images/dodecahedron.gif"
-draft: true
+# icon: "/images/dodecahedron.gif"
+draft: false
 ---
 
 
@@ -30,32 +30,24 @@ Z &= \mathrm{Tr}\; e^{-\beta H}, \\
 \end{aligned}
 $$
 
-where $\beta = \Delta \tau M$ evolves in imaginary time.
-
-This is the result of Path-Integral QMC: the 1D quantum Ising model is mapped to a 2D classical Ising model.
+where $\beta = \Delta \tau M$ evolves in imaginary time. In QMC, the 1D **quantum** Ising model is mapped to a 2D **classical** Ising model that evolves in time. The action is written as
 
 $$
-S = -K_s \sum_{i,n} \sigma_{i,n} \sigma_{i+1,n} - K_t
+S = -K_s \sum_{i,n} \sigma_{i,n} \sigma_{i+1,n} - K_t.
 $$
 
-This allows for more statistically independent configurations (because of detailed balance?) to be generated in fewer steps, compared to single spin-flip methods.
+We use the Swendsen-Wang cluster algorithm to sample configurations. During each update, bonds are added between neighboring spins that are aligned, with a probability $p_{s,t} = 1 - e^{-2K_{s,t}}$ in both space and time directions. This process divides the lattice into clusters of connected spins. Each cluster, even if it contains just a single spin, is then flipped independently with a 50% chance. This method respects detailed balance with respect to the weight $e^{-S}$. Because entire regions of correlated spins are flipped at once, the problem of critical slowing down is greatly reduced. As a result, we can generate statistically independent configurations in fewer steps compared to single-spin flip techniques. 
 
-The magnetization $|m|$ can distinguish between a ferromagnetic (FM) and a paramagnetic phase.
+The magnetization's absolute value, ⟨|m|⟩, helps us tell apart the ferromagnetic (FM) phase from the paramagnetic (PM) phase. We need the absolute value because, on a finite lattice, the average magnetization ⟨m⟩ is zero due to symmetry. To locate the phase transition more accurately, we look at the Binder cumulant, 
+$$U_L = 1 - \frac{⟨m^4⟩}{3 ⟨m^2⟩^2},$$ 
+which approaches 2/3 in the FM phase and zero in the PM phase as the lattice size L becomes very large. When plotting curves for different L, they cross near the critical point, although finite-size effects can cause slight deviations.
 
-<!-- ![Magnetization](./ising/ising_m.png) -->
+For a system size of $N=2^4$, we observe a behaviour close to what mean-field predicts (white lines).
 
-<!-- ![Chi](./ising/ising_chi.png) -->
+![Binder parameter](qmc_2_4.svg)
 
-*Chi*
+As we incrase size, we get a better agreement with analytics, in the sense that $m=0$ for most of the phase diagram, but we see some finite size effects are still present in the lower corner that give rise to artificial order.
 
-The Binder cumulant is defined as
+![Binder parameter](qmc_2_8.svg)
 
-$$
-U_L = 1 - \frac{\langle m^4 \rangle}{3 \langle m^2 \rangle^2}
-$$
-
-<!-- ![Binder parameter](./ising/ising_binder.png) -->
-
-*Binder parameter*
-
-# Transfer Matrix Method
+Despite this, QMC is surprisingly close to what the transfer matrix method would give (for a finite lattice). In fact, the transfer matrix method in the thermodynamic limit gives the correct results where $m=0$ for all $T>0$ (no long range order).

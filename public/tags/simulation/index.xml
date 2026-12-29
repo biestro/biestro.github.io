@@ -18,7 +18,7 @@
 				<link>http://localhost:1313/posts/mean-field/</link>
 				<pubDate>Wed, 09 Apr 2025 00:00:00 +0000</pubDate>
 				<guid>http://localhost:1313/posts/mean-field/</guid>
-				<description>&lt;iframe src=&#34;https://ramapani.com/page/gong/embed.html&#34; width=&#34;400&#34; height=&#34;790&#34; style=&#34;border:0; border-radius:12px; overflow:hidden;&#34; loading=&#34;lazy&#34;&gt;&lt;/iframe&gt;&#xA;&lt;h2 id=&#34;hartree-fock-theory&#34;&gt;Hartree Fock theory&lt;/h2&gt;&#xA;&lt;p&gt;For chemists, Hartree Fock (HF) theory is just one of the first approaches to modelling from first principles. However, in a physics language, HF could be thought of as an ab-initio mean field theory.&lt;/p&gt;&#xA;&lt;p&gt;From this point of view, the statement where &amp;ldquo;correlations are everything that cannot be treated by HF&amp;rdquo; becomes more apparent, as correlations are not part of mean-field theory. (More formally, mean-field theory constitutes of only non-correlated degrees of freedom.)&lt;/p&gt;</description>
+				<description>&lt;h2 id=&#34;hartree-fock-theory&#34;&gt;Hartree Fock theory&lt;/h2&gt;&#xA;&lt;p&gt;For chemists, Hartree Fock (HF) theory is just one of the first approaches to modelling from first principles. However, in a physics language, HF could be thought of as an ab-initio mean field theory.&lt;/p&gt;&#xA;&lt;p&gt;From this point of view, the statement where &amp;ldquo;correlations are everything that cannot be treated by HF&amp;rdquo; becomes more apparent, as correlations are not part of mean-field theory. (More formally, mean-field theory constitutes of only non-correlated degrees of freedom.)&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>ICTP - Quantinuum Hackathon</title>
